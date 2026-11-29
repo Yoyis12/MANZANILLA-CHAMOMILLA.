@@ -1,2 +1,0 @@
-# INVERNADERO-DIGITAL-
-Manzanilla (Chamomilla)

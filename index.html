@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enciclopedia interactiva sobre la Manzanilla (Matricaria chamomilla): taxonomía, principios activos, usos y guía de preparación.">
+  <title>Matricaria chamomilla | Estudio Botánico y Usos</title>
+  <style>
+    :root {
+      --verde-oscuro: #2d4c2b;
+      --verde-medio: #4e7c4b;
+      --verde-claro: #eaf2e9;
+      --amarillo-flor: #f2b705;
+      --fondo: #f7f9f6;
+      --texto: #2b2b2b;
+      --blanco: #ffffff;
+      --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+      color: var(--blanco);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 5px solid var(--amarillo-flor);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Navegación */
+    nav {
+      background-color: var(--blanco);
+      box-shadow: var(--sombra);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.8rem;
+    }
+
+    nav button {
+      background: none;
+      border: 2px solid transparent;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover, nav button.activo {
+      background-color: var(--verde-claro);
+      border-color: var(--verde-medio);
+    }
+
+    /* Contenedor Principal */
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+    }
+
+    .seccion {
+      display: none;
+      background: var(--blanco);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+      animation: aparecer 0.3s ease;
+    }
+
+    .seccion.visible {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--verde-oscuro);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--verde-claro);
+    }
+
+    /* Tabla Taxonómica */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      padding: 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background-color: var(--verde-claro);
+      color: var(--verde-oscuro);
+      width: 35%;
+    }
+
+    /* Tarjetas de Principios Activos */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--fondo);
+      border-left: 4px solid var(--amarillo-flor);
+      padding: 1.2rem;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      color: var(--verde-oscuro);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Buscador de Usos */
+    .buscador {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      border: 2px solid var(--verde-claro);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .buscador:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+    }
+
+    /* Calculadora de Infusión */
+    .calculadora-box {
+      background-color: var(--verde-claro);
+      padding: 1.5rem;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .controles {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+      padding: 0.6rem;
+      width: 90px;
+      border: 1px solid var(--verde-medio);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .resultado-calc {
+      background: var(--blanco);
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+    }
+
+    /* Aviso y Pie de página */
+    .aviso-medico {
+      margin-top: 2rem;
+      padding: 1rem;
+      background-color: #fff8e1;
+      border-left: 4px solid #ffb300;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>La Manzanilla (<em>Matricaria chamomilla</em>)</h1>
+    <p>Monografía interactiva sobre su botánica, fitoquímica, aplicaciones tradicionales y preparación responsable.</p>
+  </header>
+
+  <nav aria-label="Menú principal">
+    <button class="activo" onclick="mostrarSeccion('botanica', this)">1. Ficha Botánica</button>
+    <button onclick="mostrarSeccion('quimica', this)">2. Principios Activos</button>
+    <button onclick="mostrarSeccion('usos', this)">3. Usos y Beneficios</button>
+    <button onclick="mostrarSeccion('preparacion', this)">4. Calculadora de Infusión</button>
+  </nav>
+
+  <main>
+    <!-- SECCIÓN 1: BOTÁNICA -->
+    <section id="botanica" class="seccion visible">
+      <h2>Clasificación Taxonómica y Morfología</h2>
+      <p>La manzanilla común o alemana es una planta herbácea anual originaria de Europa y Asia occidental, ampliamente cultivada en México y América Latina por su valor medicinal y aromático.</p>
+      
+      <table>
+        <tr>
+          <th>Reino</th>
+          <td>Plantae</td>
+        </tr>
+        <tr>
+          <th>Familia</th>
+          <td>Asteraceae (Compuestas)</td>
+        </tr>
+        <tr>
+          <th>Género y Especie</th>
+          <td><em>Matricaria chamomilla</em> L. (sin. <em>Matricaria recutita</em>)</td>
+        </tr>
+        <tr>
+          <th>Parte utilizada</th>
+          <td>Capítulos florales desecados</td>
+        </tr>
+        <tr>
+          <th>Características clave</th>
+          <td>Tallo erguido y ramificado de hasta 60 cm; flores con lígulas blancas y receptáculo central amarillo hueco y cónico.</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- SECCIÓN 2: FITOQUÍMICA -->
+    <section id="quimica" class="seccion">
+      <h2>Composición Fitoquímica</h2>
+      <p>Las flores contienen entre un 0.4 % y 1.5 % de aceite esencial, además de compuestos fenólicos responsables de su actividad biológica:</p>
+      
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Camazuleno</h3>
+          <p>Compuesto sesquiterpénico formado durante la destilación al vapor. Aporta el color azul intenso al aceite esencial y posee acción antiinflamatoria.</p>
+        </article>
+        <article class="card">
+          <h3>Alfa-Bisabolol</h3>
+          <p>Alcohol sesquiterpénico que favorece la regeneración tisular, protege la mucosa gástrica y reduce la irritación cutánea.</p>
+        </article>
+        <article class="card">
+          <h3>Apigenina</h3>
+          <p>Flavonoide con propiedades antioxidantes y antiespasmódicas que interactúa con receptores cerebrales promoviendo la relajación.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: USOS -->
+    <section id="usos" class="seccion">
+      <h2>Aplicaciones Tradicionales y Evidencia</h2>
+      <input type="text" id="filtroUsos" class="buscador" placeholder="Escribe para filtrar (ej. digestión, piel, sueño)..." onkeyup="filtrarUsos()">
+      
+      <div class="grid-cards" id="listaUsos">
+        <article class="card uso-item">
+          <h3>Sistema Digestivo</h3>
+          <p>Alivia espasmos gastrointestinales leves, indigestión, flatulencia y sensación de pesadez tras las comidas.</p>
+        </article>
+        <article class="card uso-item">
+          <h3>Sistema Nervioso y Sueño</h3>
+          <p>Utilizada como sedante suave para disminuir la tensión nerviosa cotidiana y facilitar la conciliación del sueño.</p>
+        </article>
+        <article class="card uso-item">
+          <h3>Uso Tópico en Piel</h3>
+          <p>En compresas frías o cremas, calma irritaciones superficiales, quemaduras solares leves y sequedad cutánea.</p>
+        </article>
+        <article class="card uso-item">
+          <h3>Higiene Bucofaríngea</h3>
+          <p>En gargarismos o enjuagues tibios ayuda a desinflamar encías sensibles e irritaciones leves de garganta.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CALCULADORA -->
+    <section id="preparacion" class="seccion">
+      <h2>Calculadora de Dosis y Guía de Infusión</h2>
+      <p>Calcula la proporción exacta de flores secas y agua según la cantidad de tazas que desees preparar:</p>
+      
+      <div class="calculadora-box">
+        <div class="controles">
+          <label for="tazas"><strong>Número de tazas (250 ml c/u):</strong></label>
+          <input type="number" id="tazas" min="1" max="20" value="1" oninput="calcularDosis()">
+        </div>
+        <div class="resultado-calc" id="resultadoDosis">
+          Para 1 taza: utiliza 250 ml de agua recién hervida y 2 gramos (1 cucharada sopera rasa) de flores secas.
+        </div>
+        <ol style="margin-left: 1.5rem;">
+          <li>Calienta el agua hasta el punto de ebullición y retírala del fuego.</li>
+          <li>Agrega las flores de manzanilla y <strong>tapa el recipiente inmediatamente</strong> para evitar que se evaporen los aceites esenciales.</li>
+          <li>Deja reposar entre 5 y 8 minutos, cuela y consume tibia.</li>
+        </ol>
+      </div>
+    </section>
+
+    <aside class="aviso-medico">
